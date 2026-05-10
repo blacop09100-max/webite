@@ -1,0 +1,258 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Futuristic Dark Theme - AI Productivity Aesthetic */
+  --background: oklch(0.08 0.01 260);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.12 0.015 260);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.1 0.015 260);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.7 0.18 280);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.18 0.02 260);
+  --secondary-foreground: oklch(0.9 0 0);
+  --muted: oklch(0.2 0.015 260);
+  --muted-foreground: oklch(0.6 0.02 260);
+  --accent: oklch(0.65 0.2 180);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.6 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.25 0.03 260);
+  --input: oklch(0.15 0.02 260);
+  --ring: oklch(0.7 0.18 280);
+  
+  /* Chart Colors */
+  --chart-1: oklch(0.7 0.18 280);
+  --chart-2: oklch(0.65 0.2 180);
+  --chart-3: oklch(0.72 0.2 140);
+  --chart-4: oklch(0.75 0.18 60);
+  --chart-5: oklch(0.68 0.2 330);
+  
+  /* Custom Colors for JEE Planner */
+  --success: oklch(0.72 0.2 140);
+  --warning: oklch(0.75 0.18 60);
+  --info: oklch(0.65 0.2 220);
+  
+  /* Day Card Colors */
+  --day-monday: oklch(0.75 0.15 60);
+  --day-tuesday: oklch(0.7 0.18 15);
+  --day-wednesday: oklch(0.68 0.2 180);
+  --day-thursday: oklch(0.72 0.15 280);
+  --day-friday: oklch(0.74 0.16 45);
+  --day-saturday: oklch(0.7 0.2 160);
+  --day-sunday: oklch(0.72 0.18 350);
+  
+  /* Glass Effect */
+  --glass: oklch(0.15 0.02 260 / 0.6);
+  --glass-border: oklch(0.4 0.05 280 / 0.3);
+  
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.08 0.01 260);
+  --foreground: oklch(0.95 0 0);
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Geist', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Geist Mono', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: linear-gradient(
+    135deg,
+    oklch(0.15 0.02 260 / 0.8) 0%,
+    oklch(0.1 0.015 260 / 0.6) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-input {
+  background: oklch(0.1 0.015 260 / 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid oklch(0.3 0.03 260 / 0.4);
+}
+
+/* Glow Effects */
+.glow-primary {
+  box-shadow: 0 0 20px oklch(0.7 0.18 280 / 0.3),
+              0 0 40px oklch(0.7 0.18 280 / 0.15);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px oklch(0.65 0.2 180 / 0.3),
+              0 0 40px oklch(0.65 0.2 180 / 0.15);
+}
+
+.glow-success {
+  box-shadow: 0 0 15px oklch(0.72 0.2 140 / 0.4);
+}
+
+/* Animated Gradient Background */
+.gradient-bg {
+  background: linear-gradient(
+    135deg,
+    oklch(0.12 0.03 280) 0%,
+    oklch(0.08 0.01 260) 50%,
+    oklch(0.1 0.02 200) 100%
+  );
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Progress Ring Animation */
+.progress-ring {
+  transition: stroke-dashoffset 0.5s ease;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+/* Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: oklch(0.1 0.01 260);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(0.3 0.02 280);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.4 0.03 280);
+}
+
+/* Animated Border */
+.animated-border {
+  position: relative;
+}
+
+.animated-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    oklch(0.7 0.18 280) 0%,
+    oklch(0.65 0.2 180) 50%,
+    oklch(0.7 0.18 280) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: border-rotate 3s linear infinite;
+}
+
+@keyframes border-rotate {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* Pulsing Dot */
+.pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+/* Shimmer Effect */
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(0.4 0.05 280 / 0.3) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Day Card Backgrounds */
+.day-monday { background: linear-gradient(135deg, oklch(0.75 0.15 60 / 0.2) 0%, oklch(0.75 0.15 60 / 0.1) 100%); }
+.day-tuesday { background: linear-gradient(135deg, oklch(0.7 0.18 15 / 0.2) 0%, oklch(0.7 0.18 15 / 0.1) 100%); }
+.day-wednesday { background: linear-gradient(135deg, oklch(0.68 0.2 180 / 0.2) 0%, oklch(0.68 0.2 180 / 0.1) 100%); }
+.day-thursday { background: linear-gradient(135deg, oklch(0.72 0.15 280 / 0.2) 0%, oklch(0.72 0.15 280 / 0.1) 100%); }
+.day-friday { background: linear-gradient(135deg, oklch(0.74 0.16 45 / 0.2) 0%, oklch(0.74 0.16 45 / 0.1) 100%); }
+.day-saturday { background: linear-gradient(135deg, oklch(0.7 0.2 160 / 0.2) 0%, oklch(0.7 0.2 160 / 0.1) 100%); }
+.day-sunday { background: linear-gradient(135deg, oklch(0.72 0.18 350 / 0.2) 0%, oklch(0.72 0.18 350 / 0.1) 100%); }
+
+/* Focus Visible States */
+:focus-visible {
+  outline: 2px solid oklch(0.7 0.18 280);
+  outline-offset: 2px;
+}
